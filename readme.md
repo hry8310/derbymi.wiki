@@ -11,10 +11,10 @@
    <li> sql中的表、字段都必须加上别名。如 select aid,bname from taba,tablb where aid=bid 必须改为 select a.aid aid , b.bname bname from taba a,tablb b where a.aid=b.bid </li>
    <li>不支持like 、 exist，而由于order by 会比较占用内存，将也不再支持</li>
     
-	<br/><br/> 
+   <br/><br/> 
    <strong>做了那些优化（详情可见《优化过程分享》）：</strong>
    <li>支持单条sql的并发连接</li>
-   <li>支持hash连接（等值连接）、排序连接（<、>比较连接），引入hash连接后，性能提交100倍</li>
+   <li>支持hash连接（等值连接）、排序连接（大于、小于等非等值连接），引入hash连接后，性能提交100倍</li>
    <li>支持内存压缩，将记录集系列化成线性内存，内存比纯对象形式保存节省超过一般空间</li>
    <li>支持将记录集从内存置换到硬盘，实现用时间换空间</li>
    <li>支持将记录集缓存到本地硬盘，减少对数据库的访问，适用一些数据变动较少的数据表，如流水历史表之类的表数据</li>
