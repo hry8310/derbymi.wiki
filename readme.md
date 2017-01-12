@@ -1,7 +1,18 @@
-   <strong>dearbaby（derbymo后续将迁移到dearbaby）是什么：</strong>
+   <strong>dearbaby（derbymi后续将迁移到dearbaby）是什么：</strong>
    <p>dearbaby 这是一个 select 查询语句连接器。
    通过该工具可以将连接查询分割成多个单表查询，再将单表结果集进行连接，
-   即将数据库的连接功能上移到工具执行。主要用于解决分布式数据库跨库查询的处理</p>
+   即将数据库的连接功能上移到工具执行。主要用于解决分布式数据库跨库查询的处理
+   </p>
+   
+   <strong>它的原理是：</strong>
+   <p>
+   在分库的环境下, TAB1、TAB2 的数据分布在多个节点下，如执行：select A.a,B.b from TAB1 A, TAB2 B whre A.id=b.id。
+   是不能将这个语句直接放在数据库运行的
+   而需要将TAB1与TAB2的记录集分别查询，再在应用中将这两个表的记录集进行等值连接。dearbaby 就是实现这个功能的。他将
+   select A.a,B.b from TAB1 A, TAB2 B whre A.id=b.id 分拆成 select A.a,A.id from TAB1 A 与 select B.b,B.id from TAB1 B。再
+   分别执行这两个语句。得到TAB1与TAB2的查询结果，最后将两个结果集按 A.id=b.id 的条件连接。dearbaby 就是以API的方式解决应用中的需求
+   </p>
+   
    <br/><br/> 
    <strong>支持那些语法：</strong>
    <li>支持多表间的全连接、左右连接，支持=、>=、<=、<>,null等逻辑运算。支持in,not in子查询。</li>
@@ -10,7 +21,7 @@
    <br/><br/> 
    <strong>有哪些限制：</strong>
    <li>不支持带 * 的sql语句。如： select * from a , select count(*) from a 等都不支持</li>
-   <li> sql中的表、字段都必须加上别名。如 select aid,bname from taba,tablb where aid=bid 必须改为 select a.aid aid , b.bname bname from taba a,tablb b where a.aid=b.bid </li>
+   <li> sql中的表都必须加上别名。如 select aid,bname from taba,tablb where aid=bid 必须改为 select a.aid  , b.bname   from taba a,tablb b where a.aid=b.bid </li>
    <li>不支持like 、 exist，而由于order by 会比较占用内存，将也不再支持</li>
    <br/><br/> 
    <strong>做了那些优化（详情可见《优化过程分享》）：</strong>
@@ -21,3 +32,4 @@
    <li>支持将记录集缓存到本地硬盘，减少对数据库的访问，适用一些数据变动较少的数据表，如流水历史表之类的表数据</li>
    <li>使用直接内存保存记录集，避免老年区撑爆、避开jvm的GC，按需自己管理内存</li>
    <li>实现了并发与串行化的转换，当内存的使用量达到阈值时，多个同时进行的连接将会转为串化等待</li>
+   
