@@ -1,16 +1,13 @@
    <br/><br/> 
    <strong>支持那些语法：</strong>
-   
    <li>支持多表间的全连接、左右连接，支持=、>=、<=、<>,null等逻辑运算。支持in,not in子查询。</li>
    <li>支持max\sum\min\count 聚合函数,支持group by 分组。由于order by 很耗内存，建议不要使用</li>
    <li>支持from 、jion、字段等部分包含子查询,支持嵌套子查询，支持关联的子查询，但目前测试并不全面</li>
   <br/><br/> 
    <strong>有哪些限制：</strong>
-  
    <li>不支持带 * 的sql语句。如： select * from a , select count(*) from a 等都不支持</li>
    <li> sql中的表、字段都必须加上别名。如 select aid,bname from taba,tablb where aid=bid 必须改为 select a.aid aid , b.bname bname from taba a,tablb b where a.aid=b.bid </li>
    <li>不支持like 、 exist，而由于order by 会比较占用内存，将也不再支持</li>
-    
    <br/><br/> 
    <strong>做了那些优化（详情可见《优化过程分享》）：</strong>
    <li>支持单条sql的并发连接</li>
