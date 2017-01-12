@@ -1,18 +1,18 @@
-   <p></p>
+   <p> <p> 
    <strong>支持那些语法：</strong>
    
    <li>支持多表间的全连接、左右连接，支持=、>=、<=、<>,null等逻辑运算。支持in,not in子查询。</li>
    <li>支持max\sum\min\count 聚合函数,支持group by 分组。由于order by 很耗内存，建议不要使用</li>
    <li>支持from 、jion、字段等部分包含子查询,支持嵌套子查询，支持关联的子查询，但目前测试并不全面</li>
-    <p></p>
+   <p> <p> 
    <strong>有哪些限制：</strong>
   
    <li>不支持带 * 的sql语句。如： select * from a , select count(*) from a 等都不支持</li>
    <li> sql中的表、字段都必须加上别名。如 select aid,bname from taba,tablb where aid=bid 必须改为 select a.aid aid , b.bname bname from taba a,tablb b where a.aid=b.bid </li>
    <li>不支持like 、 exist，而由于order by 会比较占用内存，将也不再支持</li>
-      <p> 
+    
+	<p> <p> 
    <strong>做了那些优化（详情可见《优化过程分享》）：</strong>
-
    <li>支持单条sql的并发连接</li>
    <li>支持hash连接（等值连接）、排序连接（<、>比较连接），引入hash连接后，性能提交100倍</li>
    <li>支持内存压缩，将记录集系列化成线性内存，内存比纯对象形式保存节省超过一般空间</li>
@@ -22,3 +22,4 @@
    <li>实现了并发与串行化的转换，当内存的使用量达到阈值时，多个同时进行的连接将会转为串化等待</li>
    
    
+ 
