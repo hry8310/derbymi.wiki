@@ -1,9 +1,13 @@
+   <strong>dearbaby（derbymo后续将迁移到dearbaby）是什么：</strong>
+   <p>dearbaby 这是一个 select 查询语句连接器。
+   通过该工具可以将连接查询分割成多个单表查询，再将单表结果集进行连接，
+   即将数据库的连接功能上移到工具执行。主要用于解决分布式数据库跨库查询的处理</p>
    <br/><br/> 
    <strong>支持那些语法：</strong>
    <li>支持多表间的全连接、左右连接，支持=、>=、<=、<>,null等逻辑运算。支持in,not in子查询。</li>
    <li>支持max\sum\min\count 聚合函数,支持group by 分组。由于order by 很耗内存，建议不要使用</li>
    <li>支持from 、jion、字段等部分包含子查询,支持嵌套子查询，支持关联的子查询，但目前测试并不全面</li>
-  <br/><br/> 
+   <br/><br/> 
    <strong>有哪些限制：</strong>
    <li>不支持带 * 的sql语句。如： select * from a , select count(*) from a 等都不支持</li>
    <li> sql中的表、字段都必须加上别名。如 select aid,bname from taba,tablb where aid=bid 必须改为 select a.aid aid , b.bname bname from taba a,tablb b where a.aid=b.bid </li>
@@ -17,6 +21,3 @@
    <li>支持将记录集缓存到本地硬盘，减少对数据库的访问，适用一些数据变动较少的数据表，如流水历史表之类的表数据</li>
    <li>使用直接内存保存记录集，避免老年区撑爆、避开jvm的GC，按需自己管理内存</li>
    <li>实现了并发与串行化的转换，当内存的使用量达到阈值时，多个同时进行的连接将会转为串化等待</li>
-   
-   
- 
