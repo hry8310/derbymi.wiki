@@ -1,12 +1,15 @@
- <strong>dearbaby（derbymi后续将迁移到dearbaby）是什么：</strong>
+  <strong>dearbaby（derbymi后续将迁移到dearbaby）是什么：</strong>
    <p>dearbaby 这是一个 select 查询语句连接器。
    &nbsp;&nbsp;通过该工具可以将连接查询分割成多个单表查询，再将单表结果集进行连接，
    即将数据库的连接功能上移到工具执行。主要用于解决分布式数据库跨库查询的处理.它有哪些特点：
-   &nbsp;&nbsp;<li>使用derby的sql解析模块，并在此基础上进行修改的（derby 是一款java 实现的数据库，有兴趣可以度娘一下）</li>
-   &nbsp;&nbsp;<li>以API的方式提供调用。例子请参考源码的 org.apache.dearbaby.sj.DearTest </li>
-   &nbsp;&nbsp;<li>dearbaby只是一个工具包，不是分库的proxy server。对于dearbaby。他只能面向一个数据库（或一个数据库集群的proxy server）的唯一入口</li>
-   &nbsp;&nbsp;<li>通常，被应用作为工具包引入，再使用如JDBC的方式访问数据库集群 </li>
+   <ul style='margin-left:60px;'>
+   <li>使用derby的sql解析模块，并在此基础上进行修改的（derby 是一款java 实现的数据库，有兴趣可以度娘一下）</li>
+   <li>以API的方式提供调用。例子请参考源码的 org.apache.dearbaby.sj.DearTest </li>
+   <li>dearbaby只是一个工具包，不是分库的proxy server。对于dearbaby。他只能面向一个数据库（或一个数据库集群的proxy server）的唯一入口</li>
+   <li>通常，被应用作为工具包引入，再使用如JDBC的方式访问数据库集群 </li>
+   </ul>
    </p>
+   
    <p>
    <strong>它的原理是：</strong><br/> 
    在分库的环境下, TAB1、TAB2 的数据分布在多个节点下，如执行：select A.a,B.b from TAB1 A, TAB2 B whre A.id=b.id。
@@ -29,6 +32,7 @@
    <li>不支持like 、 exist，而由于order by 会比较占用内存，将也不再支持</li>
    <br/><br/> 
    <strong>做了那些优化（详情可见 <a href='https://github.com/hry8310/derbymi/wiki/%E4%BC%98%E5%8C%96%E8%BF%87%E7%A8%8B%E5%88%86%E4%BA%AB'>《优化过程分享》</a>）：</strong>
+    <ul style='margin-left:60px;'>
    <li>支持hash连接（等值连接）、排序连接（大于、小于等非等值连接），引入hash连接后，性能提交100倍</li>
    <li>支持内存压缩，将记录集系列化成线性内存，内存比纯对象形式保存节省超过一般空间</li>
    <li>支持将记录集从内存置换到硬盘，实现用时间换空间</li>
@@ -36,4 +40,4 @@
    <li>使用直接内存保存记录集，避免老年区撑爆、避开jvm的GC，按需自己管理内存</li>
    <li>实现了并发与串行化的转换，当内存的使用量达到阈值时，多个同时进行的连接将会转为串化等待</li>
    <li>支持单条sql的并发连接</li>
-   
+   </ul>
