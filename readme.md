@@ -1,4 +1,4 @@
-   <strong>dearbaby（derbymi后续将迁移到dearbaby）是什么：</strong>
+ <strong>dearbaby（derbymi后续将迁移到dearbaby）是什么：</strong>
    <p>dearbaby 这是一个 select 查询语句连接器。
    &nbsp;&nbsp;通过该工具可以将连接查询分割成多个单表查询，再将单表结果集进行连接，
    即将数据库的连接功能上移到工具执行。主要用于解决分布式数据库跨库查询的处理.它有哪些特点：
@@ -7,9 +7,8 @@
    &nbsp;&nbsp;<li>dearbaby只是一个工具包，不是分库的proxy server。对于dearbaby。他只能面向一个数据库（或一个数据库集群的proxy server）的唯一入口</li>
    &nbsp;&nbsp;<li>通常，被应用作为工具包引入，再使用如JDBC的方式访问数据库集群 </li>
    </p>
-   
-   <strong>它的原理是：</strong>
    <p>
+   <strong>它的原理是：</strong><br/> 
    在分库的环境下, TAB1、TAB2 的数据分布在多个节点下，如执行：select A.a,B.b from TAB1 A, TAB2 B whre A.id=b.id。
    是不能将这个语句直接放在数据库运行的
    而需要将TAB1与TAB2的记录集分别查询，再在应用中将这两个表的记录集进行等值连接。dearbaby 就是实现这个功能的。他将
