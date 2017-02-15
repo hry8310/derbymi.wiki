@@ -22,7 +22,7 @@
    
    <br/><br/> 
    <strong>支持那些语法：</strong>
-   <li>支持多表间的全连接、左右连接，支持=、>=、<=、<>,null等逻辑运算。支持in,not in子查询。</li>
+   <li>支持多表间的全连接、左右连接，支持=、>=、<=、<>,null等逻辑运算。支持in,not in,like,not like子查询(like 只支持 —— % 匹配)。</li>
    <li>支持max\sum\min\count 聚合函数,支持group by 分组。由于order by 很耗内存，建议不要使用</li>
    <li>支持from 、jion、字段等部分包含子查询,支持嵌套子查询，支持关联的子查询，但目前测试并不全面</li>
    <br/><br/> 
